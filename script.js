@@ -1,10 +1,102 @@
 /**
  * Perth Vibe Taxis - Core Application Logic
  * Clean, lightweight, dependency-free JavaScript
+ * Centralized configuration driven via window.SITE_CONFIG
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Header scroll state
+  const config = window.SITE_CONFIG || {};
+
+  // ==========================================================================
+  // 1. Centralized Configuration Binding & Demo Safety Handlers
+  // ==========================================================================
+  function applySiteConfig() {
+    if (!window.SITE_CONFIG) return;
+
+    // Apply text content
+    document.querySelectorAll('[data-config]').forEach(el => {
+      const key = el.getAttribute('data-config');
+      if (config[key] !== undefined) {
+        el.textContent = config[key];
+      }
+    });
+
+    // Apply link hrefs
+    document.querySelectorAll('[data-config-link]').forEach(el => {
+      const type = el.getAttribute('data-config-link');
+      if (type === 'tel' && config.phone) {
+        el.setAttribute('href', `tel:${config.phone}`);
+      } else if (type === 'mailto' && config.email) {
+        el.setAttribute('href', `mailto:${config.email}`);
+      } else if (type === 'whatsapp' && config.whatsappNumber) {
+        el.setAttribute('href', `https://wa.me/${config.whatsappNumber}`);
+      } else if (type === 'developerUrl' && config.developerUrl) {
+        el.setAttribute('href', config.developerUrl);
+      } else if (config.socialLinks && config.socialLinks[type]) {
+        el.setAttribute('href', config.socialLinks[type]);
+      }
+    });
+
+    // Intercept telephone and WhatsApp links in demo mode to prevent accidental real actions
+    if (config.isDemoMode || config.phone === '00000000') {
+      document.querySelectorAll('a[href^="tel:"], a[href*="wa.me"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const isWhatsApp = link.href.includes('wa.me');
+          const notice = isWhatsApp ? config.demoNoticeWhatsApp : config.demoNoticePhone;
+          showDemoToast(notice || 'Demo Mode: Actions are safely disabled for placeholder contact details.');
+        });
+      });
+    }
+  }
+
+  // Elegant, non-intrusive Toast Notification for Demo Actions
+  function showDemoToast(message) {
+    let toast = document.getElementById('vibe-demo-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'vibe-demo-toast';
+      toast.style.cssText = `
+        position: fixed;
+        bottom: 90px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: #181b1f;
+        color: #ffffff;
+        border: 1px solid #F7C719;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 500;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        z-index: 10000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        max-width: 90%;
+        text-align: center;
+        line-height: 1.4;
+      `;
+      document.body.appendChild(toast);
+    }
+
+    toast.textContent = message;
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateX(-50%) translateY(0)';
+
+    clearTimeout(toast._timeout);
+    toast._timeout = setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateX(-50%) translateY(20px)';
+    }, 3500);
+  }
+
+  applySiteConfig();
+
+  // ==========================================================================
+  // 2. Header Scroll State
+  // ==========================================================================
   const header = document.getElementById('site-header');
   if (header) {
     const handleScroll = () => {
@@ -18,7 +110,9 @@ document.addEventListener('DOMContentLoaded', () => {
     handleScroll();
   }
 
-  // 2. Mobile drawer navigation
+  // ==========================================================================
+  // 3. Mobile Navigation Drawer
+  // ==========================================================================
   const mobileToggle = document.getElementById('mobile-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
   const mobileOverlay = document.getElementById('mobile-overlay');
@@ -45,7 +139,9 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', closeMobileMenu);
   });
 
-  // 3. Search modal overlay
+  // ==========================================================================
+  // 4. Search Modal Overlay
+  // ==========================================================================
   const searchTrigger = document.getElementById('search-trigger');
   const searchModal = document.getElementById('search-modal');
   const searchClose = document.getElementById('search-close');
@@ -71,7 +167,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Booking popup modal ("Book a Taxi in Seconds")
+  // ==========================================================================
+  // 5. Booking Popup Modal ("Book a Taxi in Seconds")
+  // ==========================================================================
   const bookingModal = document.getElementById('booking-modal');
   const bookingClose = document.getElementById('booking-close');
   const bookTriggers = document.querySelectorAll(
@@ -118,74 +216,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Escape key closes open overlays
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeMobileMenu();
-      closeSearch();
-      closeBookingModal();
-      if (joinchatBox) joinchatBox.classList.remove('open');
-    }
-  });
-
-  // 5. Hero background 4-slide Ken Burns carousel (8-second rotation)
-  const heroSlides = document.querySelectorAll('.vibe-hero__slide');
-  if (heroSlides.length > 0) {
-    let currentSlide = 0;
-    setInterval(() => {
-      heroSlides[currentSlide].classList.remove('active');
-      currentSlide = (currentSlide + 1) % heroSlides.length;
-      heroSlides[currentSlide].classList.add('active');
-    }, 8000);
-  }
-
-  // 6. Service card click pre-selects vehicle type in booking modal
-  document.querySelectorAll('.vibe-service-card__cta').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const card = btn.closest('.vibe-service-card');
-      const title = card ? card.querySelector('.vibe-service-card__title') : null;
-      if (title) {
-        const titleText = title.textContent.toLowerCase();
-        const select = document.querySelector('.booking-field-select');
-        if (select) {
-          if (titleText.includes('sedan')) select.value = 'sedan';
-          else if (titleText.includes('suv')) select.value = 'suv';
-          else if (titleText.includes('wagon')) select.value = 'wagon';
-          else if (titleText.includes('maxi') && !titleText.includes('wheelchair')) select.value = 'maxi';
-          else if (titleText.includes('wheelchair')) select.value = 'maxiwheelchair';
-          else if (titleText.includes('parcel')) select.value = 'parcel';
-        }
-      }
-    });
-  });
-
-  // 7. Booking submission (Demo Mode - Simulates booking without calling real operator)
-  window.handleBookingSubmit = function(e) {
-    e.preventDefault();
-    const form = e.target;
-    const btn = form.querySelector('button[type="submit"]');
-    const notice = document.getElementById('booking-status-notice');
-
-    const pickup = form.querySelector('input[placeholder*="Pickup"]')?.value || '';
-    const dropoff = form.querySelector('input[placeholder*="Dropoff"]')?.value || '';
-    const vehicle = form.querySelector('.booking-field-select')?.value || 'Taxi';
-    const phone = form.querySelector('input[type="tel"]')?.value || '';
-    const name = form.querySelector('input[placeholder*="John"]')?.value || 'Guest';
-
-    btn.innerHTML = 'PROCESSING BOOKING...';
-    btn.disabled = true;
-
-    setTimeout(() => {
-      if (notice) {
-        notice.style.display = 'block';
-        notice.innerHTML = '<strong>Trip Details Prepared (Demo Mode)</strong><br>In this demo version, bookings are simulated. Demo Phone: <a href="tel:00000000" style="color: var(--vibe-yellow); text-decoration: underline;">00000000</a>.';
-      }
-      btn.innerHTML = 'DEMO BOOKING SUBMITTED ✓';
-      btn.disabled = false;
-    }, 600);
-  };
-
-  // 8. Joinchat WhatsApp Floating Button & Popup
+  // ==========================================================================
+  // 6. Joinchat WhatsApp Floating Button & Popup Elements (Hoisted Safely)
+  // ==========================================================================
   const joinchatBtn = document.getElementById('joinchat-btn');
   const joinchatBox = document.getElementById('joinchat-box');
   const joinchatClose = document.getElementById('joinchat-close');
@@ -210,7 +243,78 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 9. Contact form submission handler (Demo Mode)
+  // Global Escape Key Listener for all open overlays
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeMobileMenu();
+      closeSearch();
+      closeBookingModal();
+      if (joinchatBox) joinchatBox.classList.remove('open');
+    }
+  });
+
+  // ==========================================================================
+  // 7. Hero Background 4-Slide Ken Burns Carousel (8-Second Rotation)
+  // ==========================================================================
+  const heroSlides = document.querySelectorAll('.vibe-hero__slide');
+  if (heroSlides.length > 0) {
+    let currentSlide = 0;
+    setInterval(() => {
+      heroSlides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % heroSlides.length;
+      heroSlides[currentSlide].classList.add('active');
+    }, 8000);
+  }
+
+  // ==========================================================================
+  // 8. Service Card Click Pre-selects Vehicle in Booking Modal
+  // ==========================================================================
+  document.querySelectorAll('.vibe-service-card__cta').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.vibe-service-card');
+      const title = card ? card.querySelector('.vibe-service-card__title') : null;
+      if (title) {
+        const titleText = title.textContent.toLowerCase();
+        const select = document.querySelector('.booking-field-select');
+        if (select) {
+          if (titleText.includes('sedan')) select.value = 'sedan';
+          else if (titleText.includes('suv')) select.value = 'suv';
+          else if (titleText.includes('wagon')) select.value = 'wagon';
+          else if (titleText.includes('maxi') && !titleText.includes('wheelchair')) select.value = 'maxi';
+          else if (titleText.includes('wheelchair')) select.value = 'maxiwheelchair';
+          else if (titleText.includes('parcel')) select.value = 'parcel';
+        }
+      }
+    });
+  });
+
+  // ==========================================================================
+  // 9. Booking Submission (Centralized Demo Mode)
+  // ==========================================================================
+  window.handleBookingSubmit = function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('button[type="submit"]');
+    const notice = document.getElementById('booking-status-notice');
+
+    btn.innerHTML = 'PROCESSING BOOKING...';
+    btn.disabled = true;
+
+    const displayPhone = (window.SITE_CONFIG && window.SITE_CONFIG.displayPhone) || '00000000';
+
+    setTimeout(() => {
+      if (notice) {
+        notice.style.display = 'block';
+        notice.innerHTML = `<strong>Trip Details Prepared (Demo Mode)</strong><br>In this demo version, bookings are simulated without sending real dispatch requests. Demo Phone: <a href="tel:${displayPhone}" style="color: var(--vibe-yellow); text-decoration: underline;">${displayPhone}</a>.`;
+      }
+      btn.innerHTML = 'DEMO BOOKING SUBMITTED ✓';
+      btn.disabled = false;
+    }, 600);
+  };
+
+  // ==========================================================================
+  // 10. Contact Form Submission Handler (Centralized Demo Mode)
+  // ==========================================================================
   const contactForm = document.getElementById('vibe-contact-form');
   if (contactForm) {
     contactForm.addEventListener('submit', function(e) {
@@ -221,10 +325,13 @@ document.addEventListener('DOMContentLoaded', () => {
         submitBtn.disabled = true;
         submitBtn.innerHTML = 'SENDING MESSAGE...';
       }
+      
+      const displayPhone = (window.SITE_CONFIG && window.SITE_CONFIG.displayPhone) || '00000000';
+
       setTimeout(() => {
         if (statusNotice) {
           statusNotice.style.display = 'block';
-          statusNotice.innerHTML = '<strong>Message Received (Demo Mode)</strong><br>Thank you for getting in touch! In this demo preview, inquiries are safely simulated. Demo Phone: <a href="tel:00000000" style="color: var(--vibe-yellow); text-decoration: underline;">00000000</a>.';
+          statusNotice.innerHTML = `<strong>Message Received (Demo Mode)</strong><br>Thank you for getting in touch! In this demo preview, inquiries are safely simulated. Demo Phone: <a href="tel:${displayPhone}" style="color: var(--vibe-yellow); text-decoration: underline;">${displayPhone}</a>.`;
         }
         if (submitBtn) {
           submitBtn.disabled = false;
