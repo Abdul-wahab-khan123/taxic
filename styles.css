@@ -6883,6 +6883,8 @@ textarea.form-control {
 
 /* Submit Button */
 .form-row-submit {
+  display: flex;
+  justify-content: flex-start;
   margin-top: 6px;
 }
 
@@ -6898,6 +6900,8 @@ textarea.form-control {
   cursor: pointer;
   transition: background 0.2s ease, transform 0.15s ease;
   display: inline-block;
+  width: auto !important;
+  align-self: flex-start;
 }
 
 .contact-submit-btn:hover {
