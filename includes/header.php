@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/variables.php';
+$currentPage = basename($_SERVER['PHP_SELF'], '.php');
 ?>
 <!doctype html>
 <html lang="en">
@@ -30,10 +31,10 @@ require_once __DIR__ . '/variables.php';
 
             <nav aria-label="Main Navigation">
                 <ul class="header-nav">
-                    <li><a href="./" class="active">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="contact.php">Contact Us</a></li>
+                    <li><a href="<?php echo ($currentPage === 'contact') ? 'index.php' : './'; ?>" class="<?php echo ($currentPage !== 'contact') ? 'active' : ''; ?>">Home</a></li>
+                    <li><a href="<?php echo ($currentPage === 'contact') ? 'index.php#about' : '#about'; ?>">About</a></li>
+                    <li><a href="<?php echo ($currentPage === 'contact') ? 'index.php#services' : '#services'; ?>">Services</a></li>
+                    <li><a href="contact.php" class="<?php echo ($currentPage === 'contact') ? 'active' : ''; ?>">Contact Us</a></li>
                 </ul>
             </nav>
 
@@ -63,20 +64,22 @@ require_once __DIR__ . '/variables.php';
     <div class="mobile-drawer-overlay" id="mobile-overlay"></div>
     <aside class="mobile-nav-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
         <div class="mobile-drawer-header">
-            <img src="assets/images/Vibe-taxi-logo-wht_1@2x.png" alt="<?php echo $brandName; ?>" width="160" />
+            <img src="assets/images/Vibe-taxi-colored@2x.png" alt="<?php echo $brandName; ?>" width="120" style="height: auto; max-width: 120px;" />
             <button type="button" class="mobile-drawer-close" id="mobile-close" aria-label="Close Menu">
                 ✕
             </button>
         </div>
         <ul class="mobile-nav-links">
-            <li><a href="#" class="mobile-link">Home</a></li>
-            <li><a href="#about" class="mobile-link">About</a></li>
-            <li><a href="#services" class="mobile-link">Services</a></li>
-            <li><a href="contact.php" class="mobile-link">Contact Us</a></li>
+            <li><a href="<?php echo ($currentPage === 'index') ? '#' : 'index.php'; ?>" class="mobile-link">Home</a></li>
+            <li><a href="<?php echo ($currentPage === 'index') ? '#about' : 'index.php#about'; ?>" class="mobile-link">About</a></li>
+            <li><a href="<?php echo ($currentPage === 'index') ? '#services' : 'index.php#services'; ?>" class="mobile-link">Services</a></li>
+            <li><a href="contact.php" class="mobile-link<?php echo ($currentPage === 'contact') ? ' active' : ''; ?>">Contact Us</a></li>
         </ul>
-        <a href="#book" class="btn-book-ride book" style="display: flex; width: 100%; text-align: center">
-            <span>Book a Ride</span>
-        </a>
+        <div class="mobile-drawer-footer">
+            <a href="#book" class="btn-book-ride book" style="display: flex; width: 100%; text-align: center; justify-content: center;">
+                <span>Book a Ride</span>
+            </a>
+        </div>
     </aside>
 
     <!-- Search Modal Backdrop -->

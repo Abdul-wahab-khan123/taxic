@@ -259,7 +259,7 @@
 
                 <div class="booking-form-full">
                     <button type="submit" class="booking-submit-btn">
-                        CONFIRM &amp; BOOK TAXI
+                        Request Booking 🚕
                     </button>
                 </div>
             </div>

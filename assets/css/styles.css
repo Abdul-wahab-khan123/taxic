@@ -313,7 +313,7 @@ textarea {
   right: 0;
   z-index: 99999;
   background-color: rgb(24 23 22);
-  padding: 20px 0px;
+  padding: 13.5px 0px;
   transition:
     background-color 0.3s ease,
     padding 0.3s ease,
@@ -324,15 +324,15 @@ textarea {
   background: rgba(18, 18, 18, 0.95);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  padding: 12px 0;
+  padding: 10px 0;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .header-container {
-  max-width: 1280px;
+  max-width: 1380px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -346,7 +346,7 @@ textarea {
 }
 
 .header-logo img {
-  height: 72px;
+  height: 76.5px;
   width: auto;
   max-width: 77px;
   object-fit: contain;
@@ -357,11 +357,15 @@ textarea {
   transform: scale(1.02);
 }
 
+.header-container nav {
+  margin-left: auto;
+}
+
 .header-nav {
   display: flex;
   align-items: center;
   gap: 32px;
-  margin-right: 28px;
+  margin-right: 32px;
   list-style: none;
 }
 
@@ -392,7 +396,8 @@ textarea {
   color: var(--vibe-yellow);
 }
 
-.header-nav li a:hover::after {
+.header-nav li a:hover::after,
+.header-nav li a.active::after {
   width: 100%;
 }
 
@@ -407,22 +412,21 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.85);
+  width: 38px;
+  height: 38px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
   cursor: pointer;
+  padding: 0;
   transition: var(--transition-fast);
 }
 
 .search-trigger-btn:hover,
 .btn-search-trigger:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: transparent;
   color: var(--vibe-yellow);
-  border-color: rgba(247, 199, 25, 0.3);
-  transform: scale(1.05);
+  transform: scale(1.1);
 }
 
 .btn-book-ride {
@@ -480,6 +484,7 @@ textarea {
   top: 0;
   right: -320px;
   width: 300px;
+  max-width: 85vw;
   height: 100vh;
   background: #161616;
   z-index: 100001;
@@ -487,6 +492,8 @@ textarea {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  box-sizing: border-box;
+  overflow-y: auto;
   transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
   border-left: 1px solid var(--border-subtle);
@@ -739,7 +746,7 @@ textarea {
 .vibe-hero__headline-line {
   display: block;
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2.2rem, 4.2vw, 3.75rem);
   font-weight: 800;
   line-height: 1.15;
   color: var(--pure-white);
@@ -748,14 +755,8 @@ textarea {
 }
 
 .vibe-hero__headline-highlight {
-  background: linear-gradient(135deg, #f7c719 0%, #ffd93d 50%, #ff6b00 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: #fff0;
-  background-clip: text;
-  animation: gradientShift 4s ease infinite;
+  color: var(--vibe-yellow);
   display: inline;
-  padding-bottom: 0.1em;
 }
 
 .vibe-hero__tagline {
@@ -2174,7 +2175,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: rgb(26 26 26 / 0.1);
+  background: rgb(26 26 26 / 0.08);
   color: var(--midnight-black);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -2183,6 +2184,8 @@ textarea {
   border-radius: 100px;
   margin-bottom: 1.5rem;
   position: relative;
+  border: 1px solid rgba(26, 26, 26, 0.35);
+  box-shadow: 0 0 0 4px rgba(26, 26, 26, 0.12);
 }
 
 .vibe-cta-premium__badge-pulse {
@@ -2617,8 +2620,8 @@ textarea {
   padding: 100px 0;
   width: 100%;
   overflow: hidden;
-  background-color: #7b321c;
-  background-image: url(../images/aboriginal-bg-01.svg);
+  background-color: #2b120a;
+  background-image: linear-gradient(rgba(24, 11, 7, 0.72), rgba(24, 11, 7, 0.72)), url(../images/aboriginal-bg-01.svg);
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -2793,14 +2796,15 @@ a.vibe-intro__feature {
   inset: 0;
   background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   z-index: 100010;
-  display: flex;
+  display: none;
   align-items: flex-start;
   justify-content: center;
   padding-top: 100px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s ease;
 }
 
 .search-modal-backdrop.open {
@@ -2904,7 +2908,7 @@ a.vibe-intro__feature {
   max-height: 90vh;
   overflow-y: auto;
   background: #1a1a1a;
-  border: 1px solid rgba(247, 199, 25, 0.25);
+  border: 1.5px solid var(--vibe-yellow);
   border-radius: 20px;
   padding: 36px 32px;
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
@@ -2950,7 +2954,7 @@ a.vibe-intro__feature {
   font-family: var(--font-heading);
   font-size: 1.75rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--vibe-yellow);
   margin-bottom: 6px;
 }
 
@@ -3007,13 +3011,15 @@ a.vibe-intro__feature {
 
 .booking-submit-btn {
   width: 100%;
-  background: var(--gradient-primary);
+  background: var(--vibe-yellow);
   color: #111111;
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 800;
   padding: 14px;
-  border-radius: 100px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
   letter-spacing: 0.5px;
   margin-top: 10px;
   box-shadow: 0 4px 20px rgba(247, 199, 25, 0.3);
@@ -3023,6 +3029,7 @@ a.vibe-intro__feature {
 }
 
 .booking-submit-btn:hover {
+  background: #ffd633;
   transform: translateY(-2px);
   box-shadow: 0 6px 25px rgba(247, 199, 25, 0.45);
 }
@@ -3901,8 +3908,10 @@ textarea.form-control {
     height: 40px;
   }
 
-  .btn-book-ride {
-    display: none;
+  .site-header .btn-book-ride {
+    display: inline-flex;
+    padding: 9px 16px;
+    font-size: 0.85rem;
   }
 
   .footer-grid {
@@ -4016,6 +4025,14 @@ textarea.form-control {
 
 /* --- Breakpoint: 576px --- */
 @media (max-width: 576px) {
+  .site-header .btn-book-ride {
+    display: none;
+  }
+
+  .vibe-hero__badge {
+    display: none;
+  }
+
   .vibe-services__grid {
     grid-template-columns: 1fr;
   }

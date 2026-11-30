@@ -134,7 +134,7 @@
                         <div class="vibe-intro__card-glow" aria-hidden="true"></div>
                         <div class="vibe-intro__text">
                             <p>
-                                <strong><?php echo $brandName; ?></strong> is a premier taxi service
+                                <strong>Vibe Taxis Perth</strong> is a premier taxi service
                                 offering reliable and comfortable rides across the city and
                                 to key destinations such as Perth Airport. We are known for
                                 our professional drivers and easy booking process, making
