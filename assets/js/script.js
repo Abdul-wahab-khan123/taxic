@@ -1,53 +1,27 @@
 /**
  * Perth Vibe Taxis - Core Application Logic
  * Clean, lightweight, dependency-free JavaScript
- * Centralized configuration driven via window.SITE_CONFIG
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const config = window.SITE_CONFIG || {};
+  const isDemoMode = document.body.dataset.demo === 'true';
+  const displayPhone = document.body.dataset.phone || '00000000';
 
   // ==========================================================================
-  // 1. Centralized Configuration Binding & Demo Safety Handlers
+  // 1. Demo Safety Handlers
   // ==========================================================================
-  function applySiteConfig() {
-    if (!window.SITE_CONFIG) return;
-
-    // Apply text content
-    document.querySelectorAll('[data-config]').forEach(el => {
-      const key = el.getAttribute('data-config');
-      if (config[key] !== undefined) {
-        el.textContent = config[key];
-      }
-    });
-
-    // Apply link hrefs
-    document.querySelectorAll('[data-config-link]').forEach(el => {
-      const type = el.getAttribute('data-config-link');
-      if (type === 'tel' && config.phone) {
-        el.setAttribute('href', `tel:${config.phone}`);
-      } else if (type === 'mailto' && config.email) {
-        el.setAttribute('href', `mailto:${config.email}`);
-      } else if (type === 'whatsapp' && config.whatsappNumber) {
-        el.setAttribute('href', `https://wa.me/${config.whatsappNumber}`);
-      } else if (type === 'developerUrl' && config.developerUrl) {
-        el.setAttribute('href', config.developerUrl);
-      } else if (config.socialLinks && config.socialLinks[type]) {
-        el.setAttribute('href', config.socialLinks[type]);
-      }
-    });
-
-    // Intercept telephone and WhatsApp links in demo mode to prevent accidental real actions
-    if (config.isDemoMode || config.phone === '00000000') {
-      document.querySelectorAll('a[href^="tel:"], a[href*="wa.me"]').forEach(link => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          const isWhatsApp = link.href.includes('wa.me');
-          const notice = isWhatsApp ? config.demoNoticeWhatsApp : config.demoNoticePhone;
-          showDemoToast(notice || 'Demo Mode: Actions are safely disabled for placeholder contact details.');
-        });
+  // Intercept telephone and WhatsApp links in demo mode to prevent accidental real actions
+  if (isDemoMode || displayPhone === '00000000') {
+    document.querySelectorAll('a[href^="tel:"], a[href*="wa.me"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const isWhatsApp = link.href.includes('wa.me');
+        const notice = isWhatsApp
+          ? 'Demo Mode: WhatsApp messaging is simulated in this preview.'
+          : `Demo Mode: ${displayPhone} is a placeholder number. Direct calling and dispatch are safely disabled in this preview.`;
+        showDemoToast(notice);
       });
-    }
+    });
   }
 
   // Elegant, non-intrusive Toast Notification for Demo Actions
@@ -91,8 +65,6 @@ document.addEventListener('DOMContentLoaded', () => {
       toast.style.transform = 'translateX(-50%) translateY(20px)';
     }, 3500);
   }
-
-  applySiteConfig();
 
   // ==========================================================================
   // 2. Header Scroll State
@@ -300,7 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.innerHTML = 'PROCESSING BOOKING...';
     btn.disabled = true;
 
-    const displayPhone = (window.SITE_CONFIG && window.SITE_CONFIG.displayPhone) || '00000000';
+    const displayPhone = document.body.dataset.phone || '00000000';
 
     setTimeout(() => {
       if (notice) {
@@ -326,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
         submitBtn.innerHTML = 'SENDING MESSAGE...';
       }
       
-      const displayPhone = (window.SITE_CONFIG && window.SITE_CONFIG.displayPhone) || '00000000';
+      const displayPhone = document.body.dataset.phone || '00000000';
 
       setTimeout(() => {
         if (statusNotice) {
