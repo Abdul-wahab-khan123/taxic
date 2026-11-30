@@ -11,12 +11,16 @@ $brandName       = 'Perth Vibe Taxis';
 $brandShort      = 'Vibe Taxis';
 $tagline         = 'Go With Care.';
 $abn             = '90316103609';
-$website         = 'https://vibetaxis.com.au/';
+$website         = './';
 
 // Contact Information
-$number          = '00000000';
-$displayNumber   = '00000000';
-$whatsapp        = '00000000';
+$number          = '03123456788';
+$displayNumber   = '03123456788';
+$whatsapp        = '923123456788';
+$whatsappMessage = 'Hello Perth Vibe Taxis, I would like to enquire about a taxi booking.';
+$whatsappUrl     = 'https://wa.me/' . $whatsapp . '?text=' . rawurlencode($whatsappMessage);
+$telUrl          = 'tel:' . $number;
+
 $email           = 'booking@vibetaxis.com.au';
 $secondaryEmail  = 'inquiry@vibetaxis.com.au';
 $address         = 'Perth, Western Australia';
@@ -26,7 +30,7 @@ $operatingHours  = 'Open 24 Hours, 7 Days';
 // Developer Credits
 $developerName   = 'Abdulwahab';
 $developerTitle  = 'Abdulwahab Web Designer and Developer';
-$developerUrl    = '#';
+$developerUrl    = './';
 $copyrightYear   = 2026;
 
 // Social Media Links

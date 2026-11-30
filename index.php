@@ -68,7 +68,7 @@
                     </svg>
                     <span>GET A QUOTE</span>
                 </a>
-                <a href="https://wa.me/<?php echo $whatsapp; ?>" class="vibe-cta-btn vibe-cta-whatsapp" target="_blank"
+                <a href="<?php echo $whatsappUrl; ?>" class="vibe-cta-btn vibe-cta-whatsapp" target="_blank"
                     rel="noopener noreferrer" aria-label="Chat with <?php echo $brandShort; ?> on WhatsApp"><svg
                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="25" height="25"
                         fill="currentColor" aria-hidden="true">

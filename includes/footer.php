@@ -24,7 +24,7 @@
                     </a>
                     <a href="<?php echo $socialLinks['x']; ?>" target="_blank" rel="noopener noreferrer" class="footer-social-link"
                         aria-label="X Twitter">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="#111" viewBox="0 0 24 24">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#111" viewBox="0 0 24 24">
                             <path
                                 d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                         </svg>
@@ -97,7 +97,7 @@
                 </ul>
 
                 <div class="footer-cta-wrapper">
-                    <a href="https://wa.me/<?php echo $whatsapp; ?>" class="footer-btn footer-btn-wa" target="_blank"
+                    <a href="<?php echo $whatsappUrl; ?>" class="footer-btn footer-btn-wa" target="_blank"
                         rel="noopener noreferrer" aria-label="Chat with <?php echo $brandShort; ?> on WhatsApp">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="18" height="18"
                             aria-hidden="true">
@@ -155,7 +155,7 @@
                 Hello 👋, welcome to <strong><?php echo $brandName; ?></strong>
             </div>
             <div class="joinchat__bubble">Can we help you?</div>
-            <a href="https://wa.me/<?php echo $whatsapp; ?>?text=Hi%20*<?php echo urlencode($brandName); ?>*!%20I%20need%20more%20info%20about%20<?php echo urlencode($brandName); ?>"
+            <a href="<?php echo $whatsappUrl; ?>"
                 target="_blank" rel="noopener noreferrer" class="joinchat__open-btn">
                 <span>Open Chat</span>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -167,14 +167,14 @@
         </div>
     </div>
 
-    <button type="button" class="floating-wa-btn" id="joinchat-btn" aria-label="Chat with <?php echo $brandShort; ?> on WhatsApp">
+    <a href="<?php echo $whatsappUrl; ?>" class="floating-wa-btn" id="joinchat-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat with <?php echo $brandShort; ?> on WhatsApp">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
             <path
                 d="M16 2.5C8.55 2.5 2.5 8.55 2.5 16c0 2.38.63 4.62 1.82 6.61L2.5 29.5l7.07-1.85A13.43 13.43 0 0 0 16 29.5c7.45 0 13.5-6.05 13.5-13.5S23.45 2.5 16 2.5Zm0 24.55c-2.14 0-4.23-.58-6.04-1.69l-.43-.26-4.2 1.1 1.12-4.09-.28-.45A11.03 11.03 0 0 1 4.5 16C4.5 9.66 9.66 4.5 16 4.5S27.5 9.66 27.5 16 22.34 27.05 16 27.05Z" />
             <path
                 d="M22.05 19.35c-.33-.16-1.95-.96-2.25-1.07-.3-.11-.52-.16-.74.16-.22.33-.85 1.07-1.04 1.29-.19.22-.38.25-.71.08-.33-.16-1.38-.51-2.63-1.62-.97-.87-1.63-1.94-1.82-2.27-.19-.33-.02-.51.14-.67.15-.15.33-.38.49-.57.16-.19.22-.33.33-.55.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.26-.64-.53-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.33-1.14 1.11-1.14 2.71s1.17 3.14 1.33 3.36c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.87.69.79.25 1.5.21 2.06.13.63-.09 1.95-.8 2.22-1.57.27-.77.27-1.43.19-1.57-.08-.14-.3-.22-.63-.38Z" />
         </svg>
-    </button>
+    </a>
 </div>
 
 <!-- ==========================================================================

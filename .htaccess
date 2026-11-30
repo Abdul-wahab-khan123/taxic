@@ -1,0 +1,12 @@
+# Apache Configuration for Vibe Taxis Perth
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Portable 404 routing: If the requested resource does not exist, serve 404.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^.*$ 404.php [L]
+</IfModule>
+
+# Fallback standard error document
+ErrorDocument 404 /abdulwahab/taxic/404.php

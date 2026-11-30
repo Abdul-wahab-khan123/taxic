@@ -5,24 +5,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   const isDemoMode = document.body.dataset.demo === 'true';
-  const displayPhone = document.body.dataset.phone || '00000000';
-
-  // ==========================================================================
-  // 1. Demo Safety Handlers
-  // ==========================================================================
-  // Intercept telephone and WhatsApp links in demo mode to prevent accidental real actions
-  if (isDemoMode || displayPhone === '00000000') {
-    document.querySelectorAll('a[href^="tel:"], a[href*="wa.me"]').forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const isWhatsApp = link.href.includes('wa.me');
-        const notice = isWhatsApp
-          ? 'Demo Mode: WhatsApp messaging is simulated in this preview.'
-          : `Demo Mode: ${displayPhone} is a placeholder number. Direct calling and dispatch are safely disabled in this preview.`;
-        showDemoToast(notice);
-      });
-    });
-  }
+  const displayPhone = document.body.dataset.phone || '03123456788';
 
   // Elegant, non-intrusive Toast Notification for Demo Actions
   function showDemoToast(message) {
@@ -272,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.innerHTML = 'PROCESSING BOOKING...';
     btn.disabled = true;
 
-    const displayPhone = document.body.dataset.phone || '00000000';
+    const displayPhone = document.body.dataset.phone || '03123456788';
 
     setTimeout(() => {
       if (notice) {
@@ -298,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
         submitBtn.innerHTML = 'SENDING MESSAGE...';
       }
       
-      const displayPhone = document.body.dataset.phone || '00000000';
+      const displayPhone = document.body.dataset.phone || '03123456788';
 
       setTimeout(() => {
         if (statusNotice) {
