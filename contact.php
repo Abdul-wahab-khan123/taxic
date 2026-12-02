@@ -8,7 +8,7 @@
 
         <!-- Left Column: Contact Information -->
         <div class="contact-info-col">
-            <span class="contact-eyebrow">CONTACT VIBE TAXIS PERTH</span>
+            <span class="contact-eyebrow">CONTACT <?php echo strtoupper($brandName); ?></span>
             <h1 class="contact-main-title">Have a question or<br>need to make a booking?</h1>
             <p class="contact-intro-text">We are here to help 24/7.</p>
 

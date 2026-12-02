@@ -1,6 +1,6 @@
 <?php
 http_response_code(404);
-$pageTitle = '404 Page Not Found | ' . ($brandName ?? 'Perth Vibe Taxis');
+$pageTitle = '404 Page Not Found | ' . ($brandName ?? 'Flytaxic');
 include 'includes/header.php';
 ?>
 

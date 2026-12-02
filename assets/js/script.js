@@ -1,5 +1,5 @@
 /**
- * Perth Vibe Taxis - Core Application Logic
+ * Flytaxic - Core Application Logic
  * Clean, lightweight, dependency-free JavaScript
  */
 

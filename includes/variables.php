@@ -1,14 +1,14 @@
 <?php
 /**
- * PERTH VIBE TAXIS - CENTRALIZED CONFIGURATION VARIABLES
+ * FLYTAXIC - CENTRALIZED CONFIGURATION VARIABLES
  * 
  * Central PHP configuration system for business details, contact information,
  * branding, social links, developer credits, and demo mode settings.
  */
 
 // Brand & Identity Details
-$brandName       = 'Perth Vibe Taxis';
-$brandShort      = 'Vibe Taxis';
+$brandName       = 'Flytaxic';
+$brandShort      = 'Flytaxic';
 $tagline         = 'Go With Care.';
 $abn             = '90316103609';
 $website         = './';
@@ -17,7 +17,7 @@ $website         = './';
 $number          = '03123456788';
 $displayNumber   = '03123456788';
 $whatsapp        = '923123456788';
-$whatsappMessage = 'Hello Perth Vibe Taxis, I would like to enquire about a taxi booking.';
+$whatsappMessage = 'Hello Flytaxic, I would like to enquire about a taxi booking.';
 $whatsappUrl     = 'https://wa.me/' . $whatsapp . '?text=' . rawurlencode($whatsappMessage);
 $telUrl          = 'tel:' . $number;
 

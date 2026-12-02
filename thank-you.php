@@ -1,5 +1,5 @@
 <?php 
-$pageTitle = 'Thank You | ' . ($brandName ?? 'Perth Vibe Taxis');
+$pageTitle = 'Thank You | ' . ($brandName ?? 'Flytaxic');
 include 'includes/header.php'; 
 ?>
 
